@@ -1,7 +1,7 @@
 # Catalog Sync API
 
-**Live demo:** https://catalog-sync-api.onrender.com (free tier — sleeps after
-15 min idle, first request after that takes ~30-50s to wake up)
+**Try it in your browser:** https://mariarolo.github.io/#catalog shows how the store name is
+checked before the server calls VTEX.
 
 ![sync and list a VTEX store's products](docs/demo.gif)
 
@@ -63,8 +63,9 @@ mvn test
 ```
 
 `SyncServiceTest` covers the VTEX → local mapping logic with a mocked client (no
-network calls). `VtexClientTest` checks that the request can't leave VTEX's domain. `CatalogSyncApplicationTests` is a context-load smoke test that
-catches datasource/JPA/RestClient wiring breakage.
+network calls). `VtexClientTest` checks that the request can't leave VTEX's domain.
+`CatalogSyncApplicationTests` is a context-load smoke test that catches
+datasource/JPA/RestClient wiring breakage.
 
 ## Run with Docker
 
