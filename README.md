@@ -53,6 +53,9 @@ curl "http://localhost:8080/api/products"
 `https://{account}.vtexcommercestable.com.br`). No API key needed — it hits the
 same public search endpoint the store's own site uses.
 
+`account` ends up in the request's host, so only letters, digits and hyphens are accepted;
+anything else returns `400`. Otherwise a caller could point the server at another domain (SSRF).
+
 ## Tests
 
 ```bash
@@ -60,7 +63,7 @@ mvn test
 ```
 
 `SyncServiceTest` covers the VTEX → local mapping logic with a mocked client (no
-network calls). `CatalogSyncApplicationTests` is a context-load smoke test that
+network calls). `VtexClientTest` checks that the request can't leave VTEX's domain. `CatalogSyncApplicationTests` is a context-load smoke test that
 catches datasource/JPA/RestClient wiring breakage.
 
 ## Run with Docker
